@@ -1,0 +1,89 @@
+import React, { useState, useEffect } from 'react';
+import { FileText, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { portfolioData } from '../data/portfolioData';
+
+export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  const { personal, navLinks } = portfolioData;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ['home', 'about', 'journey', 'stack', 'projects', 'contact'];
+      const scrollPos = window.scrollY + 200;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  return (
+    <header>
+      <nav className="nav">
+        <a className="brand" href="#home" onClick={closeMobileMenu}>
+          {personal.brandPrefix}
+          <span className="green">_</span>
+          <b>{personal.brandSuffix}</b>
+        </a>
+
+        <div className={`navlinks ${isMobileMenuOpen ? 'open' : ''}`} id="navlinks">
+          {navLinks.map((link) => {
+            const sectionId = link.href.replace('#', '');
+            const isActive = activeSection === sectionId;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={isActive ? 'active' : ''}
+                onClick={closeMobileMenu}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </div>
+
+        <div className="navright">
+          <button
+            className="theme"
+            id="theme"
+            onClick={toggleTheme}
+            aria-label={`Toggle theme (currently ${theme})`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
+            {theme === 'dark' ? (
+              <Sun key="sun" className="theme-icon theme-icon-sun" size={18} strokeWidth={2.2} />
+            ) : (
+              <Moon key="moon" className="theme-icon theme-icon-moon" size={18} strokeWidth={2.2} />
+            )}
+          </button>
+          <button
+            className="hamb"
+            id="hamb"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle navigation menu"
+          >
+            {isMobileMenuOpen ? '✕' : '☰'}
+          </button>
+        </div>
+      </nav>
+    </header>
+  );
+}

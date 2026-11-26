@@ -1,0 +1,56 @@
+import React, { useEffect } from 'react';
+import ScrollProgress from './components/ScrollProgress';
+import Scanlines from './components/Scanlines';
+import CursorGlow from './components/CursorGlow';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Journey from './components/Journey';
+import TechStack from './components/TechStack';
+import Projects from './components/Projects';
+import Process from './components/Process';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+
+export default function App() {
+  useEffect(() => {
+    // Intersection observer for reveal animations on scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    const revealElements = document.querySelectorAll('.reveal:not(.in)');
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      revealElements.forEach((el) => observer.unobserve(el));
+    };
+  }, []);
+
+  return (
+    <>
+      <ScrollProgress />
+      <Scanlines />
+      <CursorGlow />
+      <Navbar />
+      <main id="home">
+        <Hero />
+        <About />
+        <Journey />
+        <TechStack />
+        <Projects />
+        <Process />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
