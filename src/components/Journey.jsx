@@ -38,7 +38,7 @@ export default function Journey() {
   return (
     <section className="section" id="journey">
       <div className="wrap">
-        <div className="section-top reveal in">
+        <div className="section-top reveal">
           <div>
             <div className="section-kicker">02. GIT LOG --TIMELINE</div>
             <h2>
@@ -62,7 +62,7 @@ export default function Journey() {
             const isExpanded = expandedIdx === idx;
 
             return (
-              <div className="event reveal in" key={idx}>
+              <div className="event reveal" key={idx}>
                 <div className="event-date">{item.period}</div>
                 <article
                   className={`event-card ${hasHighlights ? 'expandable' : ''} ${isExpanded ? 'expanded' : ''}`}

@@ -38,6 +38,28 @@ export const portfolioData = {
 
   journey: [
     {
+      period: "AUG 2021 — JUN 2024",
+      type: "education",
+      badge: "CGPA: 7.63",
+      title: "Bachelor of Engineering in Computer Science",
+      subtitle: "Government College of Engineering, Dharmapuri",
+      description: "Built a strong foundation in programming, data structures, databases, software engineering and problem-solving while exploring full-stack development through hands-on projects.",
+      highlights: [],
+      chips: ["Computer Science", "Java", "Python", "Web Development", "DSA","HTML", "CSS", "JavaScript", "React"]
+    },
+    {
+      period: "2023 — 2024",
+      type: "experience",
+      badge: "Internship",
+      title: "Intern — IoT Domain",
+      subtitle: "Vaayusastra, IIT",
+      description: "Worked on IoT-related projects during the final year internship, gaining hands-on experience with connected systems and embedded workflows.",
+      highlights: [
+        "Worked on IoT-related projects during the internship."
+      ],
+      chips: ["IoT", "Embedded Systems"]
+    },
+    {
       period: "NOV 2024 — NOW",
       type: "experience",
       badge: "Full-time",
@@ -55,28 +77,6 @@ export const portfolioData = {
         "Worked with Amazon S3 for cloud file and object storage in application workflows."
       ],
       chips: ["React", "Node.js", "Strapi", "MySQL", "Docker", "AWS S3", "AI APIs", "Cron Jobs","JSP", "Java", "Spring Boot","Flask", "Python"]
-    },
-    {
-      period: "2023 — 2024",
-      type: "experience",
-      badge: "Internship",
-      title: "Intern — IoT Domain",
-      subtitle: "Vaayusastra, IIT",
-      description: "Worked on IoT-related projects during the final year internship, gaining hands-on experience with connected systems and embedded workflows.",
-      highlights: [
-        "Worked on IoT-related projects during the internship."
-      ],
-      chips: ["IoT", "Embedded Systems"]
-    },
-    {
-      period: "AUG 2021 — JUN 2024",
-      type: "education",
-      badge: "CGPA: 7.63",
-      title: "Bachelor of Engineering in Computer Science",
-      subtitle: "Government College of Engineering, Dharmapuri",
-      description: "Built a strong foundation in programming, data structures, databases, software engineering and problem-solving while exploring full-stack development through hands-on projects.",
-      highlights: [],
-      chips: ["Computer Science", "Java", "Python", "Web Development", "DSA","HTML", "CSS", "JavaScript", "React"]
     },
     {
       period: "ONGOING",
@@ -392,46 +392,324 @@ export const portfolioData = {
 
   projects: [
     {
-      id: "01",
-      badge: "[ AI SERVICE / CONCEPT ]",
-      title: "Stock GPT",
-      description: "An AI-assisted Indian stock market prediction experience, connecting an AI provider, configurable prompt workflows and a focused interface through backend services.",
-      chips: ["React", "Node.js", "AI API"],
-      visualType: "orb",
-      link: "#contact",
-      linkLabel: "Inspect Project"
+      id: 1,
+      name: "Blog Platform",
+      description: "A dynamic blog management platform powered by Strapi CMS, allowing administrators to create, manage, and publish blog content.",
+      category: "Content Management System",
+      features: [
+        "Blog creation and management",
+        "Author management",
+        "Tag and category management",
+        "Content verification and publishing workflow",
+        "Blog page views tracking",
+        "Dynamic content rendering"
+      ],
+      technologies: [
+        "React",
+        "JavaScript",
+        "Strapi CMS",
+        "Node.js",
+        "REST API"
+      ],
+      github: "https://github.com/Yokeshwaran1411/blog-ui",
+      liveUrl: "https://blog-ui-two-gray.vercel.app/",
+      status: "Completed",
+      image: "/projects/blog.png"
     },
     {
-      id: "02",
-      badge: "[ WEB APPLICATION ]",
-      title: "KEPT",
-      description: "A subscription management application concept with authentication, backend APIs, MySQL data and a clean dashboard direction.",
-      chips: ["Express", "MySQL", "React"],
-      visualType: "code",
-      codeSnippet: "const plan = await getSubscriptions();\nrenderDashboard(plan);\n// keep everything in sync",
-      link: "#contact",
-      linkLabel: "Inspect Project"
+      id: 2,
+      name: "KEPT",
+      description: "A subscription management platform designed to help users organize, monitor, and manage their recurring subscriptions.",
+      category: "Web Application",
+      features: [
+        "User authentication",
+        "Google Sign-In integration",
+        "Subscription management",
+        "Recurring payment tracking",
+        "Subscription dashboard",
+        "Backend API integration",
+        "MySQL database management"
+      ],
+      technologies: [
+        "React",
+        "Vite",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "MySQL",
+        "REST API",
+        "CSS"
+      ],
+      github: "https://github.com/Yokeshwaran1411/Kept",
+      liveUrl: "https://kept-demo.example.com",
+      status: "Completed",
+      image: "/projects/kept.png"
     },
     {
-      id: "03",
-      badge: "[ CONTENT PLATFORM ]",
-      title: "Blog & publishing workflows",
-      description: "CMS-powered blog experiences with author and tag management, publishing workflows, content discovery and SEO improvements.",
-      chips: ["Strapi", "JavaScript", "SEO"],
-      visualType: "orb-small",
-      link: "#contact",
-      linkLabel: "Inspect Project"
+      id: 3,
+      name: "StockGPT",
+      description: "An AI-powered Indian stock market price prediction platform that integrates AI providers to generate stock market insights and price predictions.",
+      category: "AI / FinTech",
+      features: [
+        "Indian stock market analysis",
+        "AI-powered stock price prediction",
+        "AI provider integration",
+        "Prompt-based prediction workflows",
+        "Automated scheduled tasks using Cron",
+        "Backend middleware for AI requests",
+        "REST API integration",
+        "Stock prediction dashboard"
+      ],
+      technologies: [
+        "React",
+        "JavaScript",
+        "Tailwind CSS",
+        "Node.js",
+        "REST API",
+        "AI Provider Integration",
+        "Cron Jobs"
+      ],
+      github: "https://github.com/Yokeshwaran1411/price-prediction",
+      liveUrl: "https://price-prediction-bay.vercel.app/",
+      status: "Completed",
+      image: "/projects/price prediction.png"
     },
     {
-      id: "04",
-      badge: "[ ADD YOUR NEXT PROJECT ]",
-      title: "More in the pipeline",
-      description: "Use this slot for another strong project with a clear problem statement, your contribution and measurable impact.",
-      chips: ["YOUR STACK", "YOUR IMPACT"],
-      visualType: "code",
-      codeSnippet: "POST /api/v1/feature\n200 OK · response_time: optimized\n// your next build goes here",
-      link: "#contact",
-      linkLabel: "Get in Touch"
+      id: 4,
+      name: "Personal Portfolio",
+      description: "A personal developer portfolio showcasing professional experience, technical skills, projects, and development achievements.",
+      category: "Portfolio Website",
+      features: [
+        "Professional introduction",
+        "Technical skills showcase",
+        "Project portfolio",
+        "Work experience section",
+        "Contact information",
+        "Responsive user interface"
+      ],
+      technologies: [
+        "React",
+        "Vite",
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
+      github: "https://github.com/Yokeshwaran1411/PortFolio",
+      liveUrl: "https://updated-portfolio-opal-zeta.vercel.app/",
+      status: "Completed",
+      image: "/projects/portfolio.png"
+    }
+  ],
+
+  projectDetails: [
+    {
+      id: 1,
+      name: "Blog Platform",
+      slug: "blog-platform",
+      overview: "A dynamic content management and publishing platform built using Strapi CMS. The platform provides a centralized content management system where administrators can create, organize, verify, and publish blog articles. It integrates CMS APIs with a frontend application to deliver structured and dynamically rendered content.",
+      problemStatement: "Managing blog content manually can become difficult when dealing with multiple authors, categories, tags, and publishing workflows. This project simplifies content administration through a centralized CMS.",
+      detailedDescription: "The Blog Platform uses Strapi as its headless CMS to manage blog content and provide structured data through REST APIs. It supports content creation, editing, author management, tag management, and content verification before publishing. The frontend consumes CMS APIs to dynamically display published articles and related information. Additional functionality includes tracking blog page views and organizing content for better discoverability.",
+      keyFeatures: [
+        {
+          title: "Content Management",
+          description: "Create, edit, update, and manage blog articles through the Strapi administration panel."
+        },
+        {
+          title: "Author Management",
+          description: "Maintain author information and associate authors with their respective blog posts."
+        },
+        {
+          title: "Tag Management",
+          description: "Organize blog content using tags to improve categorization and content discovery."
+        },
+        {
+          title: "Content Verification",
+          description: "Implement a content verification and publishing workflow to ensure articles are reviewed before publication."
+        },
+        {
+          title: "Dynamic Content Rendering",
+          description: "Fetch blog content from Strapi REST APIs and dynamically render it on the frontend."
+        },
+        {
+          title: "Page View Tracking",
+          description: "Track blog article views to monitor content engagement."
+        }
+      ],
+      technicalImplementation: {
+        frontend: "React and JavaScript",
+        cms: "Strapi Headless CMS",
+        backend: "Strapi and Node.js",
+        communication: "REST API",
+        architecture: "Headless CMS architecture"
+      },
+      technologies: [
+        "React",
+        "JavaScript",
+        "Strapi",
+        "Node.js",
+        "REST API"
+      ],
+      github: "https://github.com/Yokeshwaran1411/blog-ui",
+      liveUrl: "https://blog-ui-two-gray.vercel.app/"
+    },
+    {
+      id: 2,
+      name: "KEPT",
+      slug: "kept",
+      overview: "KEPT is a subscription management web application designed to help users organize and monitor their recurring subscriptions from a centralized dashboard. It provides user authentication, subscription management, and a structured interface for managing subscription-related information.",
+      problemStatement: "Users often manage multiple subscriptions across different platforms, making it difficult to keep track of recurring expenses and subscription details. KEPT aims to simplify subscription organization through a centralized management platform.",
+      detailedDescription: "KEPT is developed using React and Vite for the frontend, with Node.js and Express.js powering the backend services. The application follows a client-server architecture where frontend components communicate with backend REST APIs. MySQL is used to store user information, authentication-related data, and subscription records. Google Sign-In integration provides an additional authentication option. The dashboard is designed with a clean black-and-green visual theme, providing users with a centralized interface to manage their subscription information.",
+      keyFeatures: [
+        {
+          title: "User Authentication",
+          description: "Provide secure user authentication and account management through backend authentication APIs."
+        },
+        {
+          title: "Google Sign-In",
+          description: "Integrate Google authentication to allow users to access the application using their Google accounts."
+        },
+        {
+          title: "Subscription Management",
+          description: "Allow users to create, view, update, and organize their subscription records."
+        },
+        {
+          title: "Centralized Dashboard",
+          description: "Present subscription information through a unified dashboard for easier management."
+        },
+        {
+          title: "Database Integration",
+          description: "Use MySQL to persist user accounts and subscription-related information."
+        },
+        {
+          title: "REST API Architecture",
+          description: "Connect frontend operations with backend services through structured REST API endpoints."
+        }
+      ],
+      technicalImplementation: {
+        frontend: "React with Vite",
+        backend: "Node.js with Express.js",
+        database: "MySQL",
+        authentication: "Google Sign-In and backend authentication",
+        communication: "REST API",
+        architecture: "Client-server architecture"
+      },
+      technologies: [
+        "React",
+        "Vite",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "MySQL",
+        "REST API",
+        "CSS"
+      ],
+      github: "https://github.com/Yokeshwaran1411/Kept",
+      liveUrl: "https://kept-demo.example.com"
+    },
+    {
+      id: 3,
+      name: "StockGPT",
+      slug: "stockgpt",
+      overview: "StockGPT is an AI-powered Indian stock market analysis and price prediction platform designed to generate stock-related insights using artificial intelligence. It integrates AI providers with backend services to process stock-related information and generate prediction outputs through structured prompt workflows.",
+      problemStatement: "Analyzing stock market information and interpreting market trends can require significant research. StockGPT explores the use of AI-powered workflows to simplify stock analysis and provide users with accessible stock-related insights.",
+      detailedDescription: "StockGPT combines a React-based frontend with a Node.js backend to provide an interface for AI-powered Indian stock market analysis and price prediction. The backend integrates external AI providers through a middleware layer, allowing AI requests and responses to be managed independently of the frontend. Prompt-based workflows are used to structure stock-related inputs and generate prediction outputs. Automated scheduled processes using Cron help execute predefined background tasks. The frontend is designed using React and Tailwind CSS to present prediction results and stock-related information through an interactive dashboard.",
+      keyFeatures: [
+        {
+          title: "AI-Powered Stock Prediction",
+          description: "Use AI provider integrations and structured prompts to generate Indian stock-related prediction outputs."
+        },
+        {
+          title: "AI Provider Integration",
+          description: "Connect external AI services through backend middleware rather than exposing provider integrations directly to the frontend."
+        },
+        {
+          title: "Prompt Engineering",
+          description: "Design structured prompts and workflows to process stock-related inputs and generate relevant AI responses."
+        },
+        {
+          title: "Automated Background Tasks",
+          description: "Use Cron jobs to execute predefined scheduled backend operations."
+        },
+        {
+          title: "Interactive Dashboard",
+          description: "Display AI-generated prediction results and stock-related information through a React interface."
+        },
+        {
+          title: "Backend Middleware",
+          description: "Handle AI requests, provider communication, and response processing through dedicated backend services."
+        }
+      ],
+      technicalImplementation: {
+        frontend: "React and Tailwind CSS",
+        backend: "Node.js",
+        aiIntegration: "External AI provider integration",
+        processing: "Prompt-based AI workflows",
+        automation: "Cron Jobs",
+        communication: "REST API",
+        architecture: "Frontend, backend middleware, and external AI provider architecture"
+      },
+      technologies: [
+        "React",
+        "JavaScript",
+        "Tailwind CSS",
+        "Node.js",
+        "REST API",
+        "AI Integration",
+        "Prompt Engineering",
+        "Cron Jobs"
+      ],
+      github: "https://github.com/Yokeshwaran1411/price-prediction",
+      liveUrl: "https://price-prediction-bay.vercel.app/",
+      disclaimer: "AI-generated predictions are experimental outputs and should not be treated as guaranteed financial forecasts."
+    },
+    {
+      id: 4,
+      name: "Personal Portfolio",
+      slug: "personal-portfolio",
+      overview: "A personal developer portfolio designed to showcase professional experience, technical expertise, projects, and development achievements through a responsive web interface.",
+      problemStatement: "A developer needs a centralized online presence to present technical skills, professional experience, and completed projects to recruiters, clients, and the development community.",
+      detailedDescription: "The Personal Portfolio is a frontend web application built using React and Vite. It provides dedicated sections for professional introduction, technical skills, project showcases, work experience, and contact information. The application focuses on presenting technical information in a structured and visually accessible format. Its responsive interface is designed to provide a consistent browsing experience across desktop and mobile devices.",
+      keyFeatures: [
+        {
+          title: "Professional Introduction",
+          description: "Present a developer introduction, professional background, and career interests."
+        },
+        {
+          title: "Technical Skills",
+          description: "Showcase programming languages, frameworks, databases, and development tools."
+        },
+        {
+          title: "Project Showcase",
+          description: "Display projects with descriptions, technology stacks, and GitHub repository links."
+        },
+        {
+          title: "Work Experience",
+          description: "Highlight professional experience, responsibilities, and technical contributions."
+        },
+        {
+          title: "Responsive Design",
+          description: "Provide an accessible layout across desktop, tablet, and mobile screen sizes."
+        },
+        {
+          title: "Contact Section",
+          description: "Provide contact information and links to professional platforms."
+        }
+      ],
+      technicalImplementation: {
+        frontend: "React with Vite",
+        styling: "CSS",
+        markup: "HTML",
+        architecture: "Component-based frontend architecture"
+      },
+      technologies: [
+        "React",
+        "Vite",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      github: "https://github.com/Yokeshwaran1411/PortFolio",
+      liveUrl: "https://updated-portfolio-opal-zeta.vercel.app/"
     }
   ],
 

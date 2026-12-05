@@ -15,7 +15,6 @@ import {
   LayoutGrid
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-import { getSkillIcon, getSkillColor } from '../data/skillIcons';
 
 export default function TechStack() {
   const { detailedSkills } = portfolioData;
@@ -73,7 +72,7 @@ export default function TechStack() {
     <section className="section" id="stack">
       <div className="wrap">
         {/* Section Top Header */}
-        <div className="section-top reveal in">
+        <div className="section-top reveal">
           <div>
             <div className="section-kicker">03. ENVIRONMENT --REGISTRY</div>
             <h2>
@@ -85,35 +84,8 @@ export default function TechStack() {
           </p>
         </div>
 
-        {/* Animated Infinite Cyber Ticker */}
-        <div className="skill-marquee-container" aria-hidden="true">
-          <div className="skill-marquee-track track-left">
-            {[...marqueeRow1, ...marqueeRow1].map((s, idx) => (
-              <div key={`${s.id}-row1-${idx}`} className="marquee-badge">
-                <span className="marquee-brand-icon" style={{ color: getSkillColor(s.id) }}>
-                  {getSkillIcon(s.id, 14)}
-                </span>
-                <span className="marquee-name">{s.name}</span>
-                <span className="marquee-tag">{s.badge}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="skill-marquee-track track-right">
-            {[...marqueeRow2, ...marqueeRow2].map((s, idx) => (
-              <div key={`${s.id}-row2-${idx}`} className="marquee-badge alt">
-                <span className="marquee-brand-icon" style={{ color: getSkillColor(s.id) }}>
-                  {getSkillIcon(s.id, 14)}
-                </span>
-                <span className="marquee-name">{s.name}</span>
-                <span className="marquee-tag">{s.badge}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Interactive Skill Dashboard Controls with Header Category Tabs */}
-        <div className="skill-controls-card reveal in">
+        <div className="skill-controls-card reveal">
           <div className="skill-filter-tabs">
             {categories.map((cat) => (
               <button
@@ -213,9 +185,8 @@ export default function TechStack() {
               filteredSkills.map((skill, index) => (
                 <article 
                   key={skill.id} 
-                  className="skill-card reveal in"
+                  className="skill-card reveal"
                   style={{ 
-                    '--brand-color': getSkillColor(skill.id),
                     animationDelay: `${(index % 8) * 0.04}s` 
                   }}
                 >
@@ -229,12 +200,7 @@ export default function TechStack() {
 
                   <div className="skill-card-body">
                     <div className="skill-header-row">
-                      <div className="skill-title-with-icon">
-                        <span className="skill-brand-icon" style={{ color: getSkillColor(skill.id) }}>
-                          {getSkillIcon(skill.id, 20)}
-                        </span>
-                        <h3 className="skill-title">{skill.name}</h3>
-                      </div>
+                      <h3 className="skill-title">{skill.name}</h3>
                       <span className="skill-level-text">{skill.level}%</span>
                     </div>
 
@@ -266,7 +232,7 @@ export default function TechStack() {
 
         {/* View Mode: Tree / Architecture View */}
         {viewMode === 'tree' && (
-          <div className="skill-tree-container reveal in">
+          <div className="skill-tree-container reveal">
             <div className="tree-terminal-header">
               <span className="tree-dot red"></span>
               <span className="tree-dot yellow"></span>
@@ -292,9 +258,6 @@ export default function TechStack() {
                         <div key={item.id} className="tree-leaf">
                           <span className="tree-line">
                             {idx === catSkills.length - 1 ? '└──' : '├──'}
-                          </span>
-                          <span className="tree-brand-icon" style={{ color: getSkillColor(item.id) }}>
-                            {getSkillIcon(item.id, 14)}
                           </span>
                           <span className="leaf-name">{item.name}</span>
                           <span className="leaf-badge">[{item.badge}]</span>

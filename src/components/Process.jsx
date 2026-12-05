@@ -51,7 +51,7 @@ export default function Process() {
     <section className="section" id="process">
       <div className="wrap">
         {/* Section Top Header */}
-        <div className="section-top reveal in">
+        <div className="section-top reveal">
           <div>
             <div className="section-kicker">05. DEPLOYMENT_PIPELINE</div>
             <h2>
@@ -63,178 +63,103 @@ export default function Process() {
           </p>
         </div>
 
-        {/* Pipeline Control & Status HUD */}
-        <div className="pipeline-control-bar reveal in">
-          <div className="pipeline-status-badge">
-            <span className="pipeline-led-pulse"></span>
-            <span className="pipeline-status-text">
-              PIPELINE_RUNNER: <b className="green">{isPlaying ? 'EXECUTING' : 'PAUSED'}</b>
+        {/* Interactive 4-Card Connected Pipeline Flow */}
+        <div className="process-flow-v3 reveal">
+          <div className="pf3-header">
+            <span className="tiny">
+              PIPELINE_FLOW · {isPlaying ? 'AUTO-CYCLING' : 'PAUSED'}
             </span>
-            <span className="pipeline-sep">/</span>
-            <span className="pipeline-step-active">
-              STAGE {activeStageIndex + 1} OF {processSteps.length}: <b className="green">{activeStage.title.toUpperCase()}</b>
-            </span>
-          </div>
-
-          <div className="pipeline-actions">
-            <button
-              type="button"
-              className="pipeline-btn"
-              onClick={() => setIsPlaying(!isPlaying)}
-              title={isPlaying ? 'Pause pipeline animation' : 'Resume pipeline animation'}
-            >
-              {isPlaying ? <Pause size={12} /> : <Play size={12} />}
-              <span>{isPlaying ? 'PAUSE' : 'AUTO_RUN'}</span>
-            </button>
-
-            <button
-              type="button"
-              className="pipeline-btn"
-              onClick={() => {
-                setActiveStageIndex(0);
-                setIsPlaying(true);
-              }}
-              title="Restart pipeline from Stage 01"
-            >
-              <RotateCcw size={12} />
-              <span>RESTART</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Animated Connected Pipeline Line */}
-        <div className="pipeline-flow-track reveal in" aria-hidden="true">
-          <div className="pipeline-laser-line">
-            <div 
-              className="pipeline-laser-fill"
-              style={{ width: `${((activeStageIndex + 1) / processSteps.length) * 100}%` }}
-            >
-              <span className="laser-traveling-beam"></span>
+            <div className="process-v2-controls">
+              <button
+                type="button"
+                className={`dock-nav-btn ${isPlaying ? 'active' : ''}`}
+                onClick={() => setIsPlaying((p) => !p)}
+                aria-label={isPlaying ? 'Pause pipeline' : 'Play pipeline'}
+                title={isPlaying ? 'Pause' : 'Play'}
+              >
+                {isPlaying ? <Pause size={15} /> : <Play size={15} />}
+              </button>
+              <button
+                type="button"
+                className="dock-nav-btn"
+                onClick={() => setActiveStageIndex(0)}
+                aria-label="Reset pipeline"
+                title="Reset"
+              >
+                <RotateCcw size={15} />
+              </button>
             </div>
           </div>
 
-          <div className="pipeline-nodes">
+          <div className="pf3-grid">
             {processSteps.map((step, idx) => {
-              const isPassed = idx <= activeStageIndex;
-              const isCurrent = idx === activeStageIndex;
+              const isActive = idx === activeStageIndex;
+              const isDone = idx < activeStageIndex;
               return (
-                <button
-                  key={step.id || idx}
-                  type="button"
-                  className={`pipeline-node-btn ${isPassed ? 'passed' : ''} ${isCurrent ? 'current' : ''}`}
-                  onClick={() => {
-                    setActiveStageIndex(idx);
-                    setIsPlaying(false);
-                  }}
-                  title={`Jump to ${step.step}: ${step.title}`}
+                <article
+                  key={idx}
+                  className={`pf3-card ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}`}
+                  onClick={() => setActiveStageIndex(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && setActiveStageIndex(idx)}
                 >
-                  <span className="node-dot">
-                    {isPassed ? <CheckCircle2 size={11} /> : idx + 1}
-                  </span>
-                  <span className="node-label">{step.title}</span>
-                </button>
+                  <div className="pf3-card-top">
+                    <span className="pf3-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="pf3-icon">{getStageIcon(idx)}</span>
+                  </div>
+                  <h3 className="pf3-title">{step.title}</h3>
+                  <p className="pf3-desc">{step.description}</p>
+                </article>
               );
             })}
           </div>
-        </div>
 
-        {/* 4 Pipeline Stage Cards Grid */}
-        <div className="process-pipeline-grid">
-          {processSteps.map((step, idx) => {
-            const isCurrent = idx === activeStageIndex;
-            const isPassed = idx < activeStageIndex;
-
-            return (
-              <article
-                key={step.id || idx}
-                className={`step-card reveal in ${isCurrent ? 'active' : ''} ${isPassed ? 'passed' : ''}`}
-                onClick={() => {
-                  setActiveStageIndex(idx);
-                  setIsPlaying(false);
-                }}
-              >
-                {/* Stage Header */}
-                <div className="step-card-top">
-                  <span className="step-badge">{step.step}</span>
-                  <div className="step-status-chip">
-                    <span className={`status-indicator ${isCurrent ? 'active' : ''}`}></span>
-                    <span>{isCurrent ? 'RUNNING' : step.status || 'VERIFIED'}</span>
-                  </div>
-                </div>
-
-                {/* Stage Title & Icon */}
-                <div className="step-title-row">
-                  <div className="step-icon-box">
-                    {getStageIcon(idx)}
-                  </div>
-                  <div>
-                    <h3 className="step-heading">{step.title}</h3>
-                    <span className="step-subheading">{step.subtitle}</span>
-                  </div>
-                </div>
-
-                <p className="step-desc">{step.description}</p>
-
-                {/* Deliverable Artifacts */}
-                <div className="step-artifacts">
-                  {step.artifacts?.map((art, aIdx) => (
-                    <span key={aIdx} className="artifact-chip">
-                      {art}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Stage Metric & Animated Progress Bar */}
-                <div className="step-card-foot">
-                  <div className="step-metric">
-                    <ShieldCheck size={11} className="green" />
-                    <span>{step.metric}</span>
-                  </div>
-                  <span className="step-number">STAGE // 0{idx + 1}</span>
-                </div>
-
-                {/* Animated progress line at bottom of active card */}
-                <div className="step-active-bar">
-                  <div className={`step-active-fill ${isCurrent ? 'animating' : isPassed ? 'full' : ''}`}></div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Live CI/CD Pipeline Terminal Stream */}
-        <div className="pipeline-terminal-inspector reveal in">
-          <div className="pipeline-term-bar">
-            <div className="pipeline-term-dots">
-              <span className="p-dot red"></span>
-              <span className="p-dot yellow"></span>
-              <span className="p-dot green"></span>
-            </div>
-            <span className="pipeline-term-title">
-              runner@prod-node-04: ~/ci-cd/{activeStage.id || `stage-${activeStageIndex + 1}`}
-            </span>
-            <span className="pipeline-term-live-tag">
-              <Activity size={10} className="pulse-icon" /> LIVE STREAM
-            </span>
+          <div className="pf3-spring-progress" aria-hidden="true">
+            <svg className="pf3-spring-svg" viewBox="0 0 800 36" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="springGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="var(--green)" />
+                  <stop offset="100%" stopColor="#38bdf8" />
+                </linearGradient>
+                <clipPath id="springClip">
+                  <rect
+                    x="0"
+                    y="0"
+                    height="36"
+                    width={`${((activeStageIndex + 1) / processSteps.length) * 800}`}
+                    style={{ transition: 'width 0.55s cubic-bezier(0.22, 1, 0.36, 1)' }}
+                  />
+                </clipPath>
+              </defs>
+              <path
+                className="pf3-spring-base"
+                d="M0,18 Q10,2 20,18 T40,18 T60,18 T80,18 T100,18 T120,18 T140,18 T160,18 T180,18 T200,18 T220,18 T240,18 T260,18 T280,18 T300,18 T320,18 T340,18 T360,18 T380,18 T400,18 T420,18 T440,18 T460,18 T480,18 T500,18 T520,18 T540,18 T560,18 T580,18 T600,18 T620,18 T640,18 T660,18 T680,18 T700,18 T720,18 T740,18 T760,18 T780,18 T800,18"
+              />
+              <path
+                className="pf3-spring-fill"
+                clipPath="url(#springClip)"
+                d="M0,18 Q10,2 20,18 T40,18 T60,18 T80,18 T100,18 T120,18 T140,18 T160,18 T180,18 T200,18 T220,18 T240,18 T260,18 T280,18 T300,18 T320,18 T340,18 T360,18 T380,18 T400,18 T420,18 T440,18 T460,18 T480,18 T500,18 T520,18 T540,18 T560,18 T580,18 T600,18 T620,18 T640,18 T660,18 T680,18 T700,18 T720,18 T740,18 T760,18 T780,18 T800,18"
+              />
+            </svg>
           </div>
 
-          <div className="pipeline-term-body">
-            <div className="pipeline-term-cmd">
-              <span className="term-prompt">yokesh@pipeline:~$</span>
-              <span className="term-command-text">{activeStage.command}</span>
+          <div className="pf3-live-log" key={activeStageIndex}>
+            <div className="pf3-log-head">
+              <Terminal size={13} />
+              <span>EXECUTION_LOG // {activeStage.title.toUpperCase()}</span>
             </div>
-
-            <div className="pipeline-term-logs">
-              {activeStage.logs?.map((log, lIdx) => (
-                <div key={lIdx} className="term-log-line">
-                  <span className="log-arrow">›</span>
-                  <span className="log-text">{log}</span>
+            <div className="pf3-log-items">
+              {(activeStage.logs || [
+                `Initializing ${activeStage.title}...`,
+                `Verifying constraints & dependencies...`,
+                `Stage ${activeStageIndex + 1} completed [OK]`,
+              ]).map((log, i) => (
+                <div className="pv2-log-line" key={i} style={{ animationDelay: `${i * 0.1}s` }}>
+                  <ChevronRight size={13} className="green" />
+                  <span>{log}</span>
                 </div>
               ))}
-              <div className="term-log-success">
-                <CheckCircle2 size={12} className="green" />
-                <span>STAGE 0{activeStageIndex + 1} ({activeStage.title.toUpperCase()}) HEALTH: 100% OK · READY FOR NEXT PASS</span>
-              </div>
             </div>
           </div>
         </div>

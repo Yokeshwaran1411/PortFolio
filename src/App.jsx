@@ -24,14 +24,24 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.02, rootMargin: '0px 0px -20px 0px' }
     );
 
-    const revealElements = document.querySelectorAll('.reveal:not(.in)');
-    revealElements.forEach((el) => observer.observe(el));
+    const observeReveals = () => {
+      const revealElements = document.querySelectorAll('.reveal:not(.in)');
+      revealElements.forEach((el) => observer.observe(el));
+    };
+
+    observeReveals();
+
+    const mutationObserver = new MutationObserver(() => {
+      observeReveals();
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      revealElements.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
+      mutationObserver.disconnect();
     };
   }, []);
 

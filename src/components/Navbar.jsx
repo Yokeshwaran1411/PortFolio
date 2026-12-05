@@ -30,14 +30,19 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const closeMobileMenu = () => {
+  const scrollToSection = (e, sectionId) => {
+    e.preventDefault();
     setIsMobileMenuOpen(false);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
     <header>
       <nav className="nav">
-        <a className="brand" href="#home" onClick={closeMobileMenu}>
+        <a className="brand" href="#home" onClick={(e) => scrollToSection(e, 'home')}>
           {personal.brandPrefix}
           <span className="green">_</span>
           <b>{personal.brandSuffix}</b>
@@ -52,7 +57,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={isActive ? 'active' : ''}
-                onClick={closeMobileMenu}
+                onClick={(e) => scrollToSection(e, sectionId)}
               >
                 {link.label}
               </a>

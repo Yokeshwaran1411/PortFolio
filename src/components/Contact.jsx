@@ -115,10 +115,10 @@ export default function Contact() {
 
             {/* Social Links */}
             <div className="contact-socials" style={{ animationDelay: '0.4s' }}>
-              <a href={personal.github} target="_blank" rel="noreferrer" className="social-chip">
+              <a href={personal.github} target="_blank" rel="noreferrer" className="social-chip social-chip--github">
                 <Github size={16} /> GitHub <ArrowUpRight size={12} />
               </a>
-              <a href={personal.linkedin} target="_blank" rel="noreferrer" className="social-chip">
+              <a href={personal.linkedin} target="_blank" rel="noreferrer" className="social-chip social-chip--linkedin">
                 <Linkedin size={16} /> LinkedIn <ArrowUpRight size={12} />
               </a>
             </div>
