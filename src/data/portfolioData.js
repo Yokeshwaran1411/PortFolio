@@ -800,7 +800,7 @@ export const portfolioData = {
   pwd            — print current working directory
   theme          — toggle light / dark mode
   clear          — clear terminal screen`,
-    about: `Yokesh Potter | Full-stack developer
+    about: `Yokesh | Full-stack developer
 I build useful products across frontend, backend and APIs.
 (Tip: Run "cd about" to navigate to this section on the page)`,
     projects: `Loading executable binaries...
