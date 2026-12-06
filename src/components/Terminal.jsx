@@ -43,7 +43,7 @@ Try typing "ls", "cat about.txt", "theme", "clear", or click any quick chip belo
   const fileSystem = {
     'about.txt': {
       title: '~/portfolio/about.txt',
-      text: `Yokesh Potter — Full-Stack Developer
+      text: `Yokesh — Full-Stack Developer
 ---------------------------------------------
 I enjoy building across the stack — from clean, responsive interfaces 
 to backend services, APIs, and data-driven features.
@@ -91,7 +91,7 @@ to backend services, APIs, and data-driven features.
     },
     'README.md': {
       title: '~/portfolio/README.md',
-      text: `# Yokesh Potter Portfolio
+      text: `# Yokesh Portfolio
 A cyber/terminal-themed developer portfolio crafted in React.
 Building ideas into real-world software.`
     }
