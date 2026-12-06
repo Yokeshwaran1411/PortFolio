@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Sun, Moon } from 'lucide-react';
+import { FileText, Sun, Moon, BrainCircuit } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { portfolioData } from '../data/portfolioData';
 
@@ -42,10 +42,19 @@ export default function Navbar() {
   return (
     <header>
       <nav className="nav">
-        <a className="brand" href="#home" onClick={(e) => scrollToSection(e, 'home')}>
-          {personal.brandPrefix}
-          <span className="green">_</span>
-          <b>{personal.brandSuffix}</b>
+        <a
+          className="brand brand-ai"
+          href="#home"
+          onClick={(e) => scrollToSection(e, 'home')}
+          aria-label="Home"
+        >
+          <span className="brand-ai-orb">
+            <span className="brand-ai-ring" />
+            <span className="brand-ai-orbit">
+              <span className="brand-ai-dot" />
+            </span>
+            <BrainCircuit size={20} className="brand-ai-core" />
+          </span>
         </a>
 
         <div className={`navlinks ${isMobileMenuOpen ? 'open' : ''}`} id="navlinks">

@@ -201,20 +201,9 @@ export default function TechStack() {
                   <div className="skill-card-body">
                     <div className="skill-header-row">
                       <h3 className="skill-title">{skill.name}</h3>
-                      <span className="skill-level-text">{skill.level}%</span>
                     </div>
 
                     <p className="skill-desc">{skill.desc}</p>
-
-                    {/* Animated Cyber Progress Meter */}
-                    <div className="skill-meter-wrap" title={`Proficiency: ${skill.level}%`}>
-                      <div 
-                        className="skill-meter-bar" 
-                        style={{ width: `${skill.level}%` }}
-                      >
-                        <span className="meter-glow"></span>
-                      </div>
-                    </div>
                   </div>
 
                   <div className="skill-card-foot">
@@ -262,7 +251,6 @@ export default function TechStack() {
                           <span className="leaf-name">{item.name}</span>
                           <span className="leaf-badge">[{item.badge}]</span>
                           <span className="leaf-desc">{item.desc}</span>
-                          <span className="leaf-level">{item.level}%</span>
                         </div>
                       ))}
                     </div>

@@ -31,7 +31,7 @@ export const portfolioData = {
     { label: "FOCUS", value: "PRODUCT ENGINEERING" },
     { label: "FRONTEND", value: "REACT · JAVASCRIPT" },
     { label: "BACKEND", value: "NODE · PYTHON · JAVA" },
-    { label: "DATABASE", value: "MYSQL · SQL" },
+    { label: "DATABASE", value: "MYSQL" },
     { label: "WORKFLOW", value: "GIT · DOCKER · LINUX" },
     { label: "BASED IN", value: "INDIA" }
   ],
@@ -371,22 +371,6 @@ export const portfolioData = {
       badge: "Reasoning",
       level: 63,
       desc: "Structured schema outputs, few-shot prompting, system guardrails & context optimization."
-    },
-    {
-      id: "aiworkflows",
-      name: "Configurable AI Workflows",
-      category: "ai",
-      badge: "Orchestration",
-      level: 56,
-      desc: "Dynamic pipeline stages, fallback policies, streaming responses & agentic hooks."
-    },
-    {
-      id: "thirdparty",
-      name: "Third-Party API Integration",
-      category: "ai",
-      badge: "Ecosystem",
-      level: 60,
-      desc: "Payment processing, authentication providers, webhooks & external service integrations."
     }
   ],
 
@@ -784,6 +768,22 @@ export const portfolioData = {
     year: new Date().getFullYear(),
     tagline: "BUILT WITH INTENT",
     statusText: "DEPLOYED WITH CURIOSITY",
+    availability: "OPEN FOR OPPORTUNITIES",
+    location: "INDIA · UTC+5:30",
+    stackLabel: "REACT + VITE",
+    backToTopLabel: "TOP",
+    navLinks: [
+      { label: "01. About", href: "#about" },
+      { label: "02. Journey", href: "#journey" },
+      { label: "03. Tech Stack", href: "#skills" },
+      { label: "04. Projects", href: "#projects" },
+      { label: "05. Contact", href: "#contact" },
+    ],
+    socialLinks: [
+      { label: "GitHub", href: "https://github.com/yokeshpotter", icon: "github" },
+      { label: "LinkedIn", href: "https://linkedin.com/in/yokeshpotter", icon: "linkedin" },
+      { label: "Email", href: "mailto:yokeshpotter@gmail.com", icon: "mail" },
+    ],
   },
 
   terminalResponses: {
