@@ -426,7 +426,7 @@ export const portfolioData = {
       ],
       github: "https://github.com/Yokeshwaran1411/Kept",
       liveUrl: "https://kept-demo.example.com",
-      status: "Completed",
+      status: "In Development",
       image: "/projects/kept.png"
     },
     {
@@ -780,9 +780,9 @@ export const portfolioData = {
       { label: "05. Contact", href: "#contact" },
     ],
     socialLinks: [
-      { label: "GitHub", href: "https://github.com/yokeshpotter", icon: "github" },
-      { label: "LinkedIn", href: "https://linkedin.com/in/yokeshpotter", icon: "linkedin" },
-      { label: "Email", href: "mailto:yokeshpotter@gmail.com", icon: "mail" },
+      { label: "GitHub", href: "https://github.com/Yokeshwaran1411", icon: "github" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/1411yokeshwaran/", icon: "linkedin" },
+      { label: "Email", href: "mailto:devyokeshwaran@gmail.com", icon: "mail" },
     ],
   },
 

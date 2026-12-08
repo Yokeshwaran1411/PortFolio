@@ -466,7 +466,6 @@ about.txt   journey.log   stack.json   contact.txt   README.md
                 spellCheck="false"
                 className="cmd-input-ghost"
                 aria-label="Terminal command input"
-                autoFocus
               />
             </div>
           </div>

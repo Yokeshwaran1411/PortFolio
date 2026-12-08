@@ -134,8 +134,8 @@ button, input {
   transition: opacity 0.4s ease;
   background: radial-gradient(
     700px circle at var(--cursor-x, -500px) var(--cursor-y, -500px),
-    rgba(168, 255, 96, 0.16) 0%,
-    rgba(168, 255, 96, 0.06) 45%,
+    color-mix(in srgb, var(--green) 16%, transparent) 0%,
+    color-mix(in srgb, var(--green2) 6%, transparent) 45%,
     transparent 70%
   );
 }
@@ -592,19 +592,19 @@ main {
   }
   50% {
     -webkit-text-stroke: 1.5px #ffffff;
-    text-shadow: 0 0 18px rgba(168, 255, 96, 0.75), 0 0 35px rgba(168, 255, 96, 0.35);
-    filter: drop-shadow(0 0 10px rgba(168, 255, 96, 0.45));
+    text-shadow: 0 0 18px color-mix(in srgb, var(--green) 75%, transparent), 0 0 35px color-mix(in srgb, var(--green) 35%, transparent);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--green) 45%, transparent));
   }
   100% {
     -webkit-text-stroke: 1.5px var(--green);
-    text-shadow: 0 0 5px rgba(168, 255, 96, 0.3);
+    text-shadow: 0 0 5px color-mix(in srgb, var(--green) 30%, transparent);
     filter: drop-shadow(0 0 0px transparent);
   }
 }
 
 .hero-terminal-side:hover .stroke-heading {
   color: color-mix(in srgb, var(--green) 18%, transparent);
-  text-shadow: 0 0 25px rgba(168, 255, 96, 0.8);
+  text-shadow: 0 0 25px color-mix(in srgb, var(--green) 80%, transparent);
 }
 
 .side-caption {
@@ -6551,5 +6551,226 @@ header {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   ACCENT THEME PALETTES (Replicated across all sections)
+   ========================================================================== */
+
+[data-accent='cyan'] {
+  --green: #38bdf8;
+  --green2: #0ea5e9;
+  --grid: rgba(56, 189, 248, 0.05);
+  --glass-border: rgba(56, 189, 248, 0.24);
+  --glass-shadow: 0 18px 45px -4px rgba(0, 0, 0, 0.88),
+                  0 0 25px 2px rgba(56, 189, 248, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='light'][data-accent='cyan'] {
+  --green: #0284c7;
+  --green2: #0369a1;
+  --grid: rgba(2, 132, 199, 0.06);
+  --glass-border: rgba(2, 132, 199, 0.25);
+  --glass-shadow: 0 18px 45px -4px rgba(2, 56, 90, 0.16),
+                  0 0 22px 2px rgba(2, 132, 199, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-accent='violet'] {
+  --green: #a78bfa;
+  --green2: #8b5cf6;
+  --grid: rgba(167, 139, 250, 0.05);
+  --glass-border: rgba(167, 139, 250, 0.24);
+  --glass-shadow: 0 18px 45px -4px rgba(0, 0, 0, 0.88),
+                  0 0 25px 2px rgba(167, 139, 250, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='light'][data-accent='violet'] {
+  --green: #7c3aed;
+  --green2: #6d28d9;
+  --grid: rgba(124, 58, 237, 0.06);
+  --glass-border: rgba(124, 58, 237, 0.25);
+  --glass-shadow: 0 18px 45px -4px rgba(46, 16, 101, 0.16),
+                  0 0 22px 2px rgba(124, 58, 237, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-accent='amber'] {
+  --green: #fbbf24;
+  --green2: #f59e0b;
+  --grid: rgba(251, 191, 36, 0.05);
+  --glass-border: rgba(251, 191, 36, 0.24);
+  --glass-shadow: 0 18px 45px -4px rgba(0, 0, 0, 0.88),
+                  0 0 25px 2px rgba(251, 191, 36, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='light'][data-accent='amber'] {
+  --green: #d97706;
+  --green2: #b45309;
+  --grid: rgba(217, 119, 6, 0.06);
+  --glass-border: rgba(217, 119, 6, 0.25);
+  --glass-shadow: 0 18px 45px -4px rgba(92, 45, 5, 0.16),
+                  0 0 22px 2px rgba(217, 119, 6, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-accent='rose'] {
+  --green: #fb7185;
+  --green2: #f43f5e;
+  --grid: rgba(251, 113, 133, 0.05);
+  --glass-border: rgba(251, 113, 133, 0.24);
+  --glass-shadow: 0 18px 45px -4px rgba(0, 0, 0, 0.88),
+                  0 0 25px 2px rgba(251, 113, 133, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='light'][data-accent='rose'] {
+  --green: #e11d48;
+  --green2: #be123c;
+  --grid: rgba(225, 29, 72, 0.06);
+  --glass-border: rgba(225, 29, 72, 0.25);
+  --glass-shadow: 0 18px 45px -4px rgba(100, 12, 34, 0.16),
+                  0 0 22px 2px rgba(225, 29, 72, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-accent='emerald'] {
+  --green: #34d399;
+  --green2: #10b981;
+  --grid: rgba(52, 211, 153, 0.05);
+  --glass-border: rgba(52, 211, 153, 0.24);
+  --glass-shadow: 0 18px 45px -4px rgba(0, 0, 0, 0.88),
+                  0 0 25px 2px rgba(52, 211, 153, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='light'][data-accent='emerald'] {
+  --green: #059669;
+  --green2: #047857;
+  --grid: rgba(5, 150, 105, 0.06);
+  --glass-border: rgba(5, 150, 105, 0.25);
+  --glass-shadow: 0 18px 45px -4px rgba(4, 78, 55, 0.16),
+                  0 0 22px 2px rgba(5, 150, 105, 0.2),
+                  inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   PROFESSIONAL VIEW TRANSITION THEME ANIMATION
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-reveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* ==========================================================================
+   HERO VERTICAL ACCENT SWATCHES (Alongside Scroll to Explore)
+   ========================================================================== */
+
+.hero-side-rail {
+  position: absolute;
+  right: clamp(18px, 3vw, 42px);
+  top: clamp(95px, 16vh, 155px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+.hero-side-rail .floatmark {
+  position: static;
+}
+
+.accent-swatches-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.accent-swatch {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--swatch-color), var(--swatch-color2, var(--swatch-color)));
+  cursor: pointer;
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.accent-swatch:hover {
+  transform: scale(1.22);
+  box-shadow: 0 0 12px var(--swatch-color);
+}
+
+.accent-swatch:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.accent-swatch.active {
+  height: 26px;
+  box-shadow: 0 0 0 2px var(--bg),
+              0 0 0 3.5px var(--swatch-color),
+              0 0 14px var(--swatch-color);
+}
+
+@media (max-width: 900px) {
+  .hero-side-rail {
+    right: 14px;
+    top: 88px;
+  }
+
+  .accent-swatches-vertical {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-inner {
+    padding-right: 34px;
+  }
+
+  .hero-side-rail {
+    right: 10px;
+    top: 76px;
+  }
+
+  .accent-swatch {
+    width: 10px;
+    height: 10px;
+  }
+
+  .accent-swatch.active {
+    height: 20px;
   }
 }

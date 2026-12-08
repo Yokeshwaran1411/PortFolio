@@ -2,9 +2,11 @@ import React from 'react';
 import { ArrowUpRight, Send, FileText } from 'lucide-react';
 import Terminal from './Terminal';
 import { portfolioData } from '../data/portfolioData';
+import { useTheme } from '../context/ThemeContext';
 
 export default function Hero() {
   const { personal } = portfolioData;
+  const { theme, accent, changeAccent, accentThemes } = useTheme();
 
   return (
     <section className="hero" id="home">
@@ -70,8 +72,29 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="floatmark" aria-hidden="true">
-        SCROLL TO EXPLORE ↓ &nbsp; 001—006
+      <div className="hero-side-rail">
+        <div className="accent-swatches-vertical" role="group" aria-label="Accent color theme">
+          {accentThemes.map((item) => {
+            const primary = theme === 'dark' ? item.dark : item.light;
+            const secondary = theme === 'dark' ? item.dark2 : item.light2;
+            const isActive = accent === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`accent-swatch${isActive ? ' active' : ''}`}
+                style={{
+                  '--swatch-color': primary,
+                  '--swatch-color2': secondary,
+                }}
+                onClick={(e) => changeAccent(item.id, e)}
+                aria-label={`Switch accent theme to ${item.label}`}
+                aria-pressed={isActive}
+                title={item.label}
+              />
+            );
+          })}
+        </div>
       </div>
     </section>
   );
