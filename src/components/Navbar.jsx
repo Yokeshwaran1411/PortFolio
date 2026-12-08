@@ -1,12 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { FileText, Sun, Moon, BrainCircuit } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, accent, changeAccent, accentThemes } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isAccentOpen, setIsAccentOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const accentDropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (accentDropdownRef.current && !accentDropdownRef.current.contains(e.target)) {
+        setIsAccentOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handleClickOutside);
+    return () => document.removeEventListener('pointerdown', handleClickOutside);
+  }, []);
+
+  const activeAccentObj = accentThemes.find(t => t.id === accent) || accentThemes[0];
+  const activeColor = theme === 'dark' ? activeAccentObj.dark : activeAccentObj.light;
+  const activeColor2 = theme === 'dark' ? activeAccentObj.dark2 : activeAccentObj.light2;
 
   const { personal, navLinks } = portfolioData;
 
@@ -75,6 +91,41 @@ export default function Navbar() {
         </div>
 
         <div className="navright">
+          <div className="mobile-accent-picker" ref={accentDropdownRef}>
+            <button
+              type="button"
+              className="mobile-accent-trigger"
+              style={{ '--swatch-color': activeColor, '--swatch-color2': activeColor2 }}
+              onClick={() => setIsAccentOpen(prev => !prev)}
+              aria-label={`Accent color: ${activeAccentObj.label}. Tap to change`}
+              aria-expanded={isAccentOpen}
+            />
+            {isAccentOpen && (
+              <div className="mobile-accent-dropdown" role="menu" aria-label="Choose accent color">
+                {accentThemes
+                  .filter((item) => item.id !== accent)
+                  .map((item) => {
+                    const primary = theme === 'dark' ? item.dark : item.light;
+                    const secondary = theme === 'dark' ? item.dark2 : item.light2;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="menuitem"
+                        className="accent-swatch"
+                        style={{ '--swatch-color': primary, '--swatch-color2': secondary }}
+                        onClick={(e) => {
+                          changeAccent(item.id, e);
+                          setIsAccentOpen(false);
+                        }}
+                        aria-label={`Switch accent theme to ${item.label}`}
+                        title={item.label}
+                      />
+                    );
+                  })}
+              </div>
+            )}
+          </div>
           <button
             className="theme"
             id="theme"
