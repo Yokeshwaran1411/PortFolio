@@ -15,7 +15,7 @@ export const portfolioData = {
     email: "devyokeshwaran@gmail.com",
     github: "https://github.com/Yokeshwaran1411",
     linkedin: "https://www.linkedin.com/in/1411yokeshwaran/",
-    resumeUrl: "https://drive.google.com/file/d/1DI76tw3u5-hMgkJAS2Ibrgt8Rn1h9GPX/view?usp=sharing",
+    resumeUrl: "/Yokeshwaran_S_Resume.pdf",
   },
   
   navLinks: [
