@@ -8,9 +8,11 @@ import About from './components/About';
 import Journey from './components/Journey';
 import TechStack from './components/TechStack';
 import Projects from './components/Projects';
+import Certifications from './components/Certifications';
 import Process from './components/Process';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ViewerCounter from './components/ViewerCounter';
 
 export default function App() {
   useEffect(() => {
@@ -57,10 +59,12 @@ export default function App() {
         <Journey />
         <TechStack />
         <Projects />
+        <Certifications />
         <Process />
         <Contact />
       </main>
       <Footer />
+      <ViewerCounter />
     </>
   );
 }

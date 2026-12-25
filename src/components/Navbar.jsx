@@ -28,7 +28,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'journey', 'stack', 'projects', 'contact'];
+      const sections = ['home', 'about', 'journey', 'stack', 'projects', 'certifications', 'contact'];
       const scrollPos = window.scrollY + 200;
 
       for (let i = sections.length - 1; i >= 0; i--) {

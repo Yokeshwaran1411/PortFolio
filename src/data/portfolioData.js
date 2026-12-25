@@ -2,6 +2,8 @@ const currentDate = new Date();
 const buildVersion = `${currentDate.getFullYear()}.${String(currentDate.getMonth() + 1).padStart(2, "0")}`;
 
 export const portfolioData = {
+  viewerCountDefault: 1,
+
   personal: {
     name: "Yokeshwaran S",
     brandPrefix: "YOKESH",
@@ -23,7 +25,33 @@ export const portfolioData = {
     { label: "./journey", href: "#journey" },
     { label: "./stack", href: "#stack" },
     { label: "./projects", href: "#projects" },
+    { label: "./certs", href: "#certifications" },
     { label: "./contact", href: "#contact" }
+  ],
+
+  certifications: [
+    {
+      id: "cert-1",
+      title: "Full-Stack Web Development",
+      issuer: "Meta / Coursera",
+      date: "2024",
+      credentialId: "FSWD-2024-YK01",
+      description:
+        "Comprehensive specialization covering modern React.js frontend architecture, RESTful APIs, Node.js backend services, and relational database design.",
+      skills: ["React.js", "Node.js", "REST APIs", "MySQL", "Git"],
+      credentialUrl: "https://www.linkedin.com/in/1411yokeshwaran/"
+    },
+    {
+      id: "cert-2",
+      title: "AWS Cloud Practitioner Essentials",
+      issuer: "Amazon Web Services",
+      date: "2024",
+      credentialId: "AWS-CP-2024-YK02",
+      description:
+        "Foundational cloud certification validating core AWS services, S3 object storage workflows, IAM security best practices, and cloud deployment concepts.",
+      skills: ["AWS S3", "Cloud Architecture", "IAM", "Docker", "Linux"],
+      credentialUrl: "https://www.linkedin.com/in/1411yokeshwaran/"
+    }
   ],
 
   developerConfig: [

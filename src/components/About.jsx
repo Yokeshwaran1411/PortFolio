@@ -21,6 +21,16 @@ const TYPING_STEPS = [
   { type: 'type', target: 3, text: "When I'm not shipping features, I'm exploring new architectures, automating repetitive workflows, and refining performance — always aiming to leave every codebase cleaner than I found it." },
 ];
 
+const CONFIG_ICONS = {
+  ROLE: 'fa-solid fa-user',
+  FOCUS: 'fa-solid fa-bullseye',
+  FRONTEND: 'fa-solid fa-laptop-code',
+  BACKEND: 'fa-solid fa-server',
+  DATABASE: 'fa-solid fa-database',
+  WORKFLOW: 'fa-solid fa-terminal',
+  'BASED IN': 'fa-solid fa-location-dot'
+};
+
 export default function About() {
   const { developerConfig } = portfolioData;
   const [p1Text, setP1Text] = useState('');
@@ -145,19 +155,24 @@ export default function About() {
               <span>developer.config</span>
               <span>[ LIVE ]</span>
             </div>
-            <div className="windowbody live-config-list">
-              {developerConfig.map((item, idx) => (
-                <div
-                  className="live-config-item"
-                  key={idx}
-                  style={{ '--cfg-idx': idx }}
-                >
-                  <span className="cfg-dot" aria-hidden="true"></span>
-                  <span className="cfg-key">{item.label}</span>
-                  <span className="cfg-sep" aria-hidden="true">→</span>
-                  <span className="cfg-val">{item.value}</span>
-                </div>
-              ))}
+            <div className="windowbody">
+              <div className="cfg-bento-grid">
+                {developerConfig.map((item, idx) => (
+                  <div
+                    className={`cfg-bento-card ${idx === 0 ? 'cfg-bento-wide' : ''}`}
+                    key={idx}
+                    style={{ '--cfg-idx': idx }}
+                  >
+                    <div className="cfg-bento-head">
+                      <span className="cfg-bento-icon">
+                        <i className={CONFIG_ICONS[item.label] || 'fa-solid fa-microchip'} aria-hidden="true" />
+                      </span>
+                      <span className="cfg-bento-key">{item.label}</span>
+                    </div>
+                    <div className="cfg-bento-val">{item.value}</div>
+                  </div>
+                ))}
+              </div>
               <div className="live-config-footer">
                 <span className="live-dot"></span>
                 <span>CONFIG.SYNCED · READY FOR COLLABORATION</span>
