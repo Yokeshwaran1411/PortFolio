@@ -8,9 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "postinstall": "node -e \"const fs=require('fs');const p='node_modules/rollup/dist/native.js';if(fs.existsSync(p)){let c=fs.readFileSync(p,'utf8');if(!c.includes('@rollup/wasm-node')){c=c.replace(/if \\(error instanceof Error && error\\.code === 'ERR_DLOPEN_FAILED'\\) \\{\\r?\\n\\s*throw error;/, 'if (error instanceof Error && error.code === \\'ERR_DLOPEN_FAILED\\') { try { return require(\\'@rollup/wasm-node\\'); } catch(_) {} throw error; }');fs.writeFileSync(p,c);}}\""
-
   },
   "dependencies": {
+    "framer-motion": "^15.0.3",
     "lucide-react": "^0.475.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

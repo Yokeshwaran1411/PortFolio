@@ -32,25 +32,28 @@ export const portfolioData = {
   certifications: [
     {
       id: "cert-1",
-      title: "Full-Stack Web Development",
-      issuer: "Meta / Coursera",
-      date: "2024",
-      credentialId: "FSWD-2024-YK01",
+      title: "Foundational C# with Microsoft",
+      issuer: "Microsoft",
       description:
-        "Comprehensive specialization covering modern React.js frontend architecture, RESTful APIs, Node.js backend services, and relational database design.",
-      skills: ["React.js", "Node.js", "REST APIs", "MySQL", "Git"],
-      credentialUrl: "https://www.linkedin.com/in/1411yokeshwaran/"
+        "Completed foundational training in C# programming, covering core programming concepts, object-oriented programming, data types, control flow, methods, and application development fundamentals.",
+      credentialUrl:
+        "https://www.freecodecamp.org/certification/ykyokeshwaran/foundational-c-sharp-with-microsoft"
     },
     {
       id: "cert-2",
-      title: "AWS Cloud Practitioner Essentials",
-      issuer: "Amazon Web Services",
-      date: "2024",
-      credentialId: "AWS-CP-2024-YK02",
+      title: "Full Stack Development with Python",
+      issuer: "GUVI",
       description:
-        "Foundational cloud certification validating core AWS services, S3 object storage workflows, IAM security best practices, and cloud deployment concepts.",
-      skills: ["AWS S3", "Cloud Architecture", "IAM", "Docker", "Linux"],
-      credentialUrl: "https://www.linkedin.com/in/1411yokeshwaran/"
+        "Completed full-stack development training covering frontend and backend development, REST APIs, database integration, web application architecture, and building end-to-end applications using Python-based technologies.",
+      credentialUrl: "https://www.guvi.in/share-certificate/0698c9502l6yWfP18v"
+    },
+        {
+      id: "cert-2",
+      title: "Javascript",
+      issuer: "GUVI",
+      description:
+        "Completed full-stack development training covering frontend and backend development, REST APIs, database integration, web application architecture, and building end-to-end applications using Python-based technologies.",
+      credentialUrl: "https://www.guvi.in/share-certificate/0698c9502l6yWfP18v"
     }
   ],
 

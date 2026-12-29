@@ -123,28 +123,6 @@ export default function TechStack() {
                 </button>
               )}
             </div>
-
-            {/* View Mode Toggle */}
-            <div className="view-mode-group">
-              <button
-                type="button"
-                className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`}
-                onClick={() => setViewMode('grid')}
-                title="Matrix Grid View"
-              >
-                <LayoutGrid size={13} />
-                <span>GRID</span>
-              </button>
-              <button
-                type="button"
-                className={`view-btn ${viewMode === 'tree' ? 'active' : ''}`}
-                onClick={() => setViewMode('tree')}
-                title="System Tree View"
-              >
-                <FolderTree size={13} />
-                <span>TREE</span>
-              </button>
-            </div>
           </div>
 
           {/* Status telemetry line */}
@@ -163,9 +141,8 @@ export default function TechStack() {
           </div>
         </div>
 
-        {/* View Mode: Grid Matrix View */}
-        {viewMode === 'grid' && (
-          <div className="skill-matrix-grid">
+        {/* Skills Matrix View */}
+        <div className="skill-matrix-grid">
             {filteredSkills.length === 0 ? (
               <div className="skill-empty-box">
                 <TerminalIcon size={24} className="green" />
@@ -195,7 +172,6 @@ export default function TechStack() {
                       {getCategoryIcon(skill.category)}
                       <span>{skill.category.toUpperCase()}</span>
                     </div>
-                    <span className="skill-badge-tag">{skill.badge}</span>
                   </div>
 
                   <div className="skill-card-body">
@@ -217,49 +193,6 @@ export default function TechStack() {
               ))
             )}
           </div>
-        )}
-
-        {/* View Mode: Tree / Architecture View */}
-        {viewMode === 'tree' && (
-          <div className="skill-tree-container reveal">
-            <div className="tree-terminal-header">
-              <span className="tree-dot red"></span>
-              <span className="tree-dot yellow"></span>
-              <span className="tree-dot green"></span>
-              <span className="tree-title">system://usr/bin/environment --tree</span>
-            </div>
-
-            <div className="tree-content">
-              {categories.filter(c => c.id !== 'all').map((cat) => {
-                const catSkills = filteredSkills.filter(s => s.category === cat.id);
-                if (catSkills.length === 0) return null;
-
-                return (
-                  <div key={cat.id} className="tree-branch">
-                    <div className="tree-branch-header">
-                      <span className="tree-branch-icon">{getCategoryIcon(cat.id)}</span>
-                      <span className="tree-branch-name">./{cat.id.toUpperCase()}_PIPELINE</span>
-                      <span className="tree-branch-count">[{catSkills.length} binaries]</span>
-                    </div>
-
-                    <div className="tree-branch-leaves">
-                      {catSkills.map((item, idx) => (
-                        <div key={item.id} className="tree-leaf">
-                          <span className="tree-line">
-                            {idx === catSkills.length - 1 ? '└──' : '├──'}
-                          </span>
-                          <span className="leaf-name">{item.name}</span>
-                          <span className="leaf-badge">[{item.badge}]</span>
-                          <span className="leaf-desc">{item.desc}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

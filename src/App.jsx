@@ -11,6 +11,7 @@ import Projects from './components/Projects';
 import Certifications from './components/Certifications';
 import Process from './components/Process';
 import Contact from './components/Contact';
+import RollingStats from './components/RollingStats';
 import Footer from './components/Footer';
 import ViewerCounter from './components/ViewerCounter';
 
@@ -60,8 +61,9 @@ export default function App() {
         <TechStack />
         <Projects />
         <Certifications />
-        <Process />
+        {/* <Process /> */}
         <Contact />
+        <RollingStats />
       </main>
       <Footer />
       <ViewerCounter />

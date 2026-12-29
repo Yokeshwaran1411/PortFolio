@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Terminal as TerminalIcon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { portfolioData } from '../data/portfolioData';
@@ -11,6 +12,7 @@ export default function Terminal() {
   const [history, setHistory] = useState([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [isTall, setIsTall] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const inputRef = useRef(null);
   const bodyRef = useRef(null);
@@ -122,6 +124,7 @@ Building ideas into real-world software.`
     ]);
 
     // Smoothly scroll to the target section on the webpage
+    setMobileOpen(false);
     setTimeout(() => {
       const el = document.getElementById(targetId);
       if (el) {
@@ -366,8 +369,8 @@ about.txt   journey.log   stack.json   contact.txt   README.md
     });
   };
 
-  return (
-    <div className="terminal-container">
+  const terminalEl = (
+    <div className={`terminal-container${mobileOpen ? ' mobile-open' : ''}`}>
       <div className={`terminal ${isTall ? 'terminal-tall' : ''}`} onClick={() => inputRef.current && inputRef.current.focus()}>
         {/* Top Window Bar */}
         <div className="termbar">
@@ -492,6 +495,35 @@ about.txt   journey.log   stack.json   contact.txt   README.md
           ))}
         </div>
       </div>
-    </div>
+      </div>
+  );
+
+  return (
+    <>
+      {mobileOpen &&
+        createPortal(
+          <>
+            <div
+              className="mobile-term-backdrop"
+              onClick={() => setMobileOpen(false)}
+              aria-hidden="true"
+            />
+            {terminalEl}
+          </>,
+          document.body
+        )}
+      {!mobileOpen && terminalEl}
+      {createPortal(
+        <button
+          type="button"
+          className="mobile-term-fab"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? 'Close terminal' : 'Open terminal'}
+        >
+          <TerminalIcon size={20} />
+        </button>,
+        document.body
+      )}
+    </>
   );
 }
