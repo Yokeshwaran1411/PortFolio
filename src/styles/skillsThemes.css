@@ -1,0 +1,486 @@
+/* Scoped styles for Skill Flythrough & Skill City — matched to portfolio theme */
+
+/* =========================================
+   1. SKILL FLYTHROUGH
+   ========================================= */
+.sf-track {
+  position: relative;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.sf-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  perspective: 800px;
+  background: var(--bg);
+  transition: background 0.6s ease;
+}
+
+/* Subtle cyberpunk grid + radial accent glow */
+.sf-view::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sf-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--sf-accent, var(--green)) 16%, transparent), transparent 62%);
+  pointer-events: none;
+  transition: background 0.6s ease;
+  z-index: 0;
+}
+
+.sf-hud {
+  position: absolute;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+  width: 90%;
+  max-width: 720px;
+}
+
+.sf-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sf-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.sf-layer-title {
+  font-size: clamp(2.4rem, 9.5vw, 6rem);
+  font-weight: 800;
+  color: var(--c, var(--green));
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  margin: 0;
+  line-height: 1.05;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.sf-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 680px;
+  padding: 0 16px;
+  list-style: none;
+  margin: 0;
+  transform-style: preserve-3d;
+}
+
+.sf-item {
+  transform-style: preserve-3d;
+}
+
+.sf-pill {
+  font: 600 clamp(0.85rem, 2.5vw, 1.02rem) "Space Grotesk", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--panel);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 12px 20px;
+  cursor: pointer;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1), background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sf-pill:hover {
+  transform: translateZ(60px) rotateX(12deg) scale(1.08);
+  border-color: var(--c, var(--green));
+  color: var(--c, var(--green));
+}
+
+.sf-pill[aria-pressed='true'] {
+  background: var(--c, var(--green));
+  color: #080b09;
+  border-color: var(--c, var(--green));
+  transform: translateZ(90px) scale(1.14);
+}
+
+.sf-pill:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+.sf-hint {
+  position: absolute;
+  bottom: 28px;
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  margin: 0;
+  z-index: 2;
+}
+
+.sf-nav {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 12px;
+  z-index: 3;
+}
+
+.sf-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: none;
+  background: var(--panel);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.sf-dot[aria-current='true'] {
+  background: var(--green);
+  border-color: var(--green);
+  transform: scale(1.25);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--green) 60%, transparent);
+}
+
+/* =========================================
+   2. SKILL CITY
+   ========================================= */
+.sc-section {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  padding: 40px 16px 96px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.sc-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sc-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.sc-title {
+  font: 700 clamp(2rem, 6vw, 3.2rem) "Space Grotesk", system-ui, sans-serif;
+  margin: 0;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.sc-title .green {
+  color: var(--green);
+}
+
+.sc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.sc-nav-btn,
+.sc-rel-btn {
+  font: 600 0.85rem "Space Grotesk", system-ui, sans-serif;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--panel);
+  color: var(--muted);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sc-nav-btn:hover,
+.sc-rel-btn:hover {
+  color: var(--text);
+  border-color: var(--glass-border);
+}
+
+.sc-nav-btn[aria-pressed='true'] {
+  background: var(--green);
+  color: #080b09;
+  border-color: var(--green);
+}
+
+.sc-nav-btn:active,
+.sc-rel-btn:active {
+  transform: translateY(2px);
+}
+
+.sc-info {
+  min-height: 92px;
+  margin-top: 16px;
+  line-height: 1.55;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.sc-info strong {
+  color: var(--text);
+}
+
+.sc-rel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sc-stage {
+  height: 580px;
+  display: grid;
+  place-items: center;
+  perspective: 950px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.sc-stage:active {
+  cursor: grabbing;
+}
+
+.sc-city {
+  position: relative;
+  width: 390px;
+  height: 294px;
+  flex: none;
+  transform-style: preserve-3d;
+  background: var(--panel2);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  transform: scale(var(--s, 1)) translateY(50px) rotateX(60deg) rotateZ(var(--a, -40deg));
+  transition: transform 0.15s ease-out;
+}
+
+.sc-city::before,
+.sc-city::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  filter: brightness(0.8);
+  transform: translateZ(-18px);
+}
+
+.sc-city::after {
+  filter: brightness(0.6);
+  transform: translateZ(-36px);
+  box-shadow: var(--shadow);
+}
+
+.sc-tower {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  transform-style: preserve-3d;
+  --h: 0px;
+  cursor: pointer;
+}
+
+.sc-tower::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: #0006;
+  filter: blur(7px);
+  transform: translate(10px, 10px) translateZ(1px);
+}
+
+.sc-tower > i,
+.sc-tower > button.sc-top {
+  position: absolute;
+  transition: all 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.sc-f,
+.sc-b {
+  left: 0;
+  width: 74px;
+  height: var(--h);
+  background: var(--c);
+  filter: brightness(0.72);
+}
+
+.sc-l,
+.sc-r {
+  top: 0;
+  height: 74px;
+  width: var(--h);
+  background: var(--c);
+  filter: brightness(0.55);
+}
+
+.sc-f {
+  top: calc(74px - var(--h));
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+}
+
+.sc-b {
+  top: 0;
+  transform-origin: top;
+  transform: rotateX(90deg);
+}
+
+.sc-l {
+  left: 0;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+}
+
+.sc-r {
+  left: calc(74px - var(--h));
+  transform-origin: right;
+  transform: rotateY(90deg);
+}
+
+.sc-top {
+  inset: 0;
+  transform: translateZ(var(--h));
+  background: var(--c);
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
+  color: #080b09;
+  font: 700 0.72rem "Space Grotesk", system-ui, sans-serif;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sc-top span {
+  position: static;
+  display: block;
+  transform: rotate(calc(var(--a, -40deg) * -1));
+  transition: none;
+}
+
+.sc-top b {
+  position: static;
+  display: block;
+  font-size: 1.35rem;
+  transition: none;
+}
+
+.sc-top:focus-visible {
+  outline: 3px solid var(--green);
+}
+
+.sc-tower:hover {
+  --h: calc(var(--v) + 24px) !important;
+}
+
+.sc-tower:active {
+  --h: calc(var(--v) - 10px) !important;
+}
+
+.sc-tower.on {
+  --h: calc(var(--v) + 48px) !important;
+}
+
+.sc-tower.on .sc-top {
+  background: #fff;
+  box-shadow: 0 0 30px 8px var(--c);
+}
+
+.sc-tower.rel {
+  --h: calc(var(--v) + 16px) !important;
+}
+
+.sc-tower.rel .sc-top {
+  border: 3px dashed #080b09;
+}
+
+.sc-tower.dim {
+  --h: 10px !important;
+}
+
+.sc-tower.dim > i,
+.sc-tower.dim > button.sc-top {
+  opacity: 0.28;
+}
+
+.sc-tower.dim .sc-top span {
+  opacity: 1;
+}
+
+@media (max-width: 560px) {
+  .sc-city {
+    --s: 0.7;
+  }
+  .sc-stage {
+    height: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-track *,
+  .sc-section * {
+    transition: none !important;
+  }
+}
