@@ -3,10 +3,10 @@ import { portfolioData } from '../data/portfolioData';
 
 const CATEGORY_META = {
   frontend: { label: 'Frontend', color: '#a8ff60', symbol: '</>' },
-  backend: { label: 'Backend', color: '#00f5d4', symbol: '⬢' },
-  database: { label: 'Databases', color: '#ffe600', symbol: '▤' },
+  backend: { label: 'Backend', color: '#34d399', symbol: '⬢' },
+  database: { label: 'Databases', color: '#f3d77a', symbol: '▤' },
   devops: { label: 'DevOps', color: '#38bdf8', symbol: '☁' },
-  ai: { label: 'AI & Automation', color: '#ff4ecd', symbol: '✦' },
+  ai: { label: 'AI & Automation', color: '#c084fc', symbol: '✦' },
 };
 
 const COLS = 6;
